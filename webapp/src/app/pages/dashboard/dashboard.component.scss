@@ -1,0 +1,203 @@
+.navbar {
+  background: #673ab7;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  mat-icon {
+    color: white;
+  }
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Resumo
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  .summary-card {
+    text-align: center;
+    padding: 8px;
+
+    mat-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .summary-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #673ab7;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: #666;
+    }
+
+    &.pending .summary-number { color: #ff9800; }
+    &.done .summary-number { color: #4caf50; }
+  }
+}
+
+// Formulário
+.create-card {
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+
+    mat-form-field { width: 100%; }
+
+    button {
+      margin-left: auto;
+      background: #673ab7;
+      color: white;
+
+      ::ng-deep .mat-mdc-button-touch-target,
+      ::ng-deep .mdc-button__label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+    }
+  }
+}
+
+// Lista de tarefas
+.tasks-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+
+.empty-card {
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px !important;
+    color: #999;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+    }
+  }
+}
+
+.task-card {
+  transition: opacity 0.3s;
+
+  &.completed {
+    opacity: 0.6;
+  }
+
+  mat-card-content {
+    padding: 12px 16px !important;
+  }
+
+  .task-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .task-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .task-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+
+    &.done {
+      text-decoration: line-through;
+      color: #999;
+    }
+  }
+
+  .task-description {
+    font-size: 13px;
+    color: #666;
+  }
+}
+
+// Notificações
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  font-weight: 500;
+}
+
+.notif-empty {
+  padding: 16px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+
+  mat-icon {
+    color: #4caf50;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Menu do usuário
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}

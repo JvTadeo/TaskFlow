@@ -1,0 +1,159 @@
+<!-- Navbar -->
+<mat-toolbar class="navbar">
+  <span class="app-title">TaskFlow</span>
+  <span class="spacer"></span>
+
+  <!-- Sininho de notificações -->
+  <button mat-icon-button [matMenuTriggerFor]="notifMenu">
+    <mat-icon
+      [matBadge]="notificationCount"
+      [matBadgeHidden]="notificationCount === 0"
+      matBadgeColor="warn">
+      notifications
+    </mat-icon>
+  </button>
+
+  <mat-menu #notifMenu="matMenu" class="notif-menu">
+    <div class="notif-header">
+      <span>Notificações</span>
+      @if (notifications.length > 0) {
+        <button mat-button color="warn" (click)="clearNotifications()">Limpar</button>
+      }
+    </div>
+    <mat-divider/>
+    @if (notifications.length === 0) {
+      <p class="notif-empty">Nenhuma notificação</p>
+    }
+    @for (notif of notifications; track notif.createdAt) {
+      <div class="notif-item" mat-menu-item>
+        <mat-icon>check_circle</mat-icon>
+        <span>{{ notif.message }}</span>
+      </div>
+    }
+  </mat-menu>
+
+  <!-- Menu do usuário -->
+  <button mat-icon-button [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu">
+    <div class="user-info" mat-menu-item disabled>
+      <mat-icon>person</mat-icon>
+      <span>{{ userName }}</span>
+    </div>
+    <mat-divider/>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Sair</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<!-- Conteúdo -->
+<div class="content">
+
+  <!-- Resumo -->
+  <div class="summary">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <span class="summary-number">{{ tasks.length }}</span>
+        <span class="summary-label">Total</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card pending">
+      <mat-card-content>
+        <span class="summary-number">{{ pendingCount }}</span>
+        <span class="summary-label">Pendentes</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="summary-card done">
+      <mat-card-content>
+        <span class="summary-number">{{ tasks.length - pendingCount }}</span>
+        <span class="summary-label">Concluídas</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Formulário de criação -->
+  <mat-card class="create-card">
+    <mat-card-header>
+      <mat-card-title>Nova Tarefa</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="createTask()">
+        <mat-form-field appearance="outline">
+          <mat-label>Título</mat-label>
+          <input matInput formControlName="title" placeholder="O que precisa ser feito?"/>
+          @if (form.get('title')?.hasError('required')) {
+            <mat-error>Título é obrigatório</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Descrição (opcional)</mat-label>
+          <textarea matInput formControlName="description" rows="2"></textarea>
+        </mat-form-field>
+
+        <button
+          mat-flat-button
+          type="submit"
+          [disabled]="form.invalid || isSubmitting">
+          @if (isSubmitting) {
+            <mat-spinner diameter="20"/>
+          } @else {
+            <ng-container>
+              <mat-icon>add</mat-icon> Criar Tarefa
+            </ng-container>
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Lista de tarefas -->
+  <div class="tasks-section">
+    <h2>Minhas Tarefas</h2>
+
+    @if (isLoading) {
+      <div class="loading">
+        <mat-spinner diameter="40"/>
+      </div>
+    }
+
+    @if (!isLoading && tasks.length === 0) {
+      <mat-card class="empty-card">
+        <mat-card-content>
+          <mat-icon>assignment</mat-icon>
+          <p>Nenhuma tarefa ainda. Crie uma acima!</p>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    @for (task of tasks; track task.id) {
+      <mat-card class="task-card" [class.completed]="task.isCompleted">
+        <mat-card-content>
+          <div class="task-content">
+            <mat-checkbox
+              [checked]="task.isCompleted"
+              (change)="toggleTask(task)"
+              color="primary">
+            </mat-checkbox>
+            <div class="task-info">
+              <span class="task-title" [class.done]="task.isCompleted">
+                {{ task.title }}
+              </span>
+              @if (task.description) {
+                <span class="task-description">{{ task.description }}</span>
+              }
+            </div>
+            <button mat-icon-button color="warn" (click)="deleteTask(task.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+</div>

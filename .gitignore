@@ -1,0 +1,24 @@
+# ── C# ──
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.log
+appsettings.Development.json
+
+# ── Angular ──
+node_modules/
+dist/
+.angular/
+*.js.map
+
+# ── Geral ──
+.env
+.DS_Store
+Thumbs.db
