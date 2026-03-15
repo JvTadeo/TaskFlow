@@ -161,7 +161,6 @@ ng serve
 |---|---|
 | Angular App | http://localhost:4200 |
 | API | http://localhost:5182 |
-| API Docs (Scalar) | http://localhost:5182/scalar/v1 |
 | RabbitMQ Dashboard | http://localhost:15672 |
 
 ---
